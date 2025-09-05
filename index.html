@@ -1,0 +1,539 @@
+{
+  `path`: `/tmp/quiz_gestione_rifiuti.html`,
+  `command`: `create`,
+  `file_text`: `<!DOCTYPE html>
+<html lang=\"it\">
+<head>
+    <meta charset=\"UTF-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+    <title>Quiz Gestione Rifiuti 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .level-selector {
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .level-button {
+            display: inline-block;
+            margin: 15px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+        
+        .level-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .level-button.locked {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .quiz-content {
+            padding: 30px;
+            display: none;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .answers {
+            list-style: none;
+        }
+        
+        .answer {
+            margin: 10px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .answer:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        
+        .answer.selected {
+            background: #667eea;
+            color: white;
+        }
+        
+        .answer.correct {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .answer.wrong {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .progress {
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+        
+        .score-display {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px;
+        }
+        
+        .badge-bronze { background: #cd7f32; color: white; }
+        .badge-silver { background: #c0c0c0; color: black; }
+        .badge-gold { background: #ffd700; color: black; }
+        .badge-master { background: #8e44ad; color: white; }
+        
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f4f8;
+            border-radius: 8px;
+            font-style: italic;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .level-button {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .quiz-container {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class=\"quiz-container\">
+        <div class=\"header\">
+            <h1>🗂️ Quiz Gestione Rifiuti 2025</h1>
+            <p>Testa le tue competenze normative e operative</p>
+        </div>
+        
+        <div id=\"levelSelector\" class=\"level-selector\">
+            <h2>Scegli il tuo livello</h2>
+            <button class=\"level-button\" onclick=\"startQuiz('principiante')\">
+                🌱 Principiante<br>
+                <small>Normative di base e concetti fondamentali</small>
+            </button>
+            <button class=\"level-button\" onclick=\"startQuiz('intermedio')\">
+                ⚡ Intermedio<br>
+                <small>RENTRI, MUD, classificazione rifiuti</small>
+            </button>
+            <button class=\"level-button\" onclick=\"startQuiz('esperto')\">
+                🎯 Esperto<br>
+                <small>ADR, sicurezza, procedure operative</small>
+            </button>
+            <button class=\"level-button\" onclick=\"startQuiz('specialista')\">
+                🏆 Specialista<br>
+                <small>Economia circolare e normative UE</small>
+            </button>
+        </div>
+        
+        <div id=\"quizContent\" class=\"quiz-content\">
+            <div class=\"score-display\">
+                <span id=\"currentQuestion\">1</span> / <span id=\"totalQuestions\">10</span> | 
+                Punteggio: <span id=\"score\">0</span>
+            </div>
+            
+            <div class=\"progress\">
+                <div class=\"progress-bar\" id=\"progressBar\"></div>
+            </div>
+            
+            <div class=\"question-container\">
+                <div class=\"question\" id=\"question\"></div>
+                <ul class=\"answers\" id=\"answers\"></ul>
+                <div class=\"explanation\" id=\"explanation\"></div>
+            </div>
+            
+            <div class=\"controls\">
+                <button class=\"btn btn-secondary\" onclick=\"showLevels()\">🏠 Menu</button>
+                <button class=\"btn btn-primary\" id=\"nextBtn\" onclick=\"nextQuestion()\" disabled>Avanti ➡️</button>
+            </div>
+        </div>
+        
+        <div id=\"results\" class=\"results\">
+            <h2>🎉 Quiz Completato!</h2>
+            <div id=\"finalScore\"></div>
+            <div id=\"badge\"></div>
+            <div id=\"feedback\"></div>
+            <button class=\"btn btn-primary\" onclick=\"showLevels()\">🔄 Gioca Ancora</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+            principiante: [
+                {
+                    question: \"Qual è il primo livello della gerarchia europea dei rifiuti?\",
+                    answers: [\"Riciclaggio\", \"Prevenzione\", \"Riutilizzo\", \"Recupero energetico\"],
+                    correct: 1,
+                    explanation: \"La prevenzione è il livello più alto della gerarchia dei rifiuti secondo l'art. 179 del D.Lgs. 152/2006.\"
+                },
+                {
+                    question: \"Cosa significa l'acronimo CER?\",
+                    answers: [\"Codice Europeo Rifiuti\", \"Centro Europeo Raccolta\", \"Catalogo Europeo Rifiuti\", \"Controllo Europeo Raccolta\"],
+                    correct: 0,
+                    explanation: \"CER sta per Codice Europeo Rifiuti, utilizzato per la classificazione uniforme dei rifiuti in Europa.\"
+                },
+                {
+                    question: \"Il D.Lgs. 152/2006 è conosciuto come:\",
+                    answers: [\"Testo Unico Sicurezza\", \"Testo Unico Ambientale\", \"Codice Civile\", \"Legge sui Rifiuti\"],
+                    correct: 1,
+                    explanation: \"Il D.Lgs. 152/2006 è il Testo Unico Ambientale che disciplina la gestione dei rifiuti in Italia.\"
+                },
+                {
+                    question: \"Ogni quanto tempo deve essere rinnovata l'iscrizione all'Albo Gestori Ambientali?\",
+                    answers: [\"1 anno\", \"3 anni\", \"5 anni\", \"10 anni\"],
+                    correct: 2,
+                    explanation: \"L'iscrizione all'Albo Gestori Ambientali ha validità quinquennale.\"
+                },
+                {
+                    question: \"Il principio 'chi inquina paga' è sancito da:\",
+                    answers: [\"Normativa nazionale\", \"Normativa europea\", \"Convenzioni internazionali\", \"Tutte le precedenti\"],
+                    correct: 3,
+                    explanation: \"Il principio 'chi inquina paga' è riconosciuto a tutti i livelli normativi.\"
+                }
+            ],
+            intermedio: [
+                {
+                    question: \"Quando è entrato in vigore l'obbligo di iscrizione al RENTRI per le imprese con più di 50 dipendenti?\",
+                    answers: [\"1 gennaio 2025\", \"13 febbraio 2025\", \"15 dicembre 2024\", \"30 aprile 2025\"],
+                    correct: 1,
+                    explanation: \"L'obbligo di iscrizione al RENTRI per la prima fase è scattato il 13 febbraio 2025.\"
+                },
+                {
+                    question: \"Qual è la scadenza per la presentazione del MUD 2025?\",
+                    answers: [\"30 aprile 2025\", \"28 giugno 2025\", \"31 luglio 2025\", \"30 settembre 2025\"],
+                    correct: 1,
+                    explanation: \"Il MUD 2025 deve essere presentato entro il 28 giugno 2025, 120 giorni dalla pubblicazione.\"
+                },
+                {
+                    question: \"Il registro di carico e scarico deve essere tenuto:\",
+                    answers: [\"Solo in formato cartaceo\", \"Solo in formato digitale\", \"In entrambi i formati\", \"Nel formato scelto dall'azienda\"],
+                    correct: 1,
+                    explanation: \"Dal 2025, per i soggetti iscritti al RENTRI, il registro deve essere tenuto in formato digitale.\"
+                },
+                {
+                    question: \"Il contributo annuale RENTRI per i grandi produttori è di:\",
+                    answers: [\"30 euro\", \"60 euro\", \"100 euro\", \"150 euro\"],
+                    correct: 1,
+                    explanation: \"Il contributo annuale RENTRI per i grandi produttori è di 60 euro per unità locale.\"
+                },
+                {
+                    question: \"L'accesso ai portali MUD dal 2025 richiede:\",
+                    answers: [\"Username e password\", \"Solo SPID\", \"SPID, CIE o CNS\", \"Firma digitale\"],
+                    correct: 2,
+                    explanation: \"Dal 2025 l'accesso ai portali MUD richiede SPID, CIE o CNS.\"
+                }
+            ],
+            esperto: [
+                {
+                    question: \"L'ADR 2025 ha introdotto nuove disposizioni per:\",
+                    answers: [\"Solo batterie al litio\", \"Batterie al litio e sodio\", \"Solo rifiuti di amianto\", \"Tutti i rifiuti pericolosi\"],
+                    correct: 1,
+                    explanation: \"L'ADR 2025 ha introdotto nuove disposizioni per batterie al litio e al sodio ionico.\"
+                },
+                {
+                    question: \"Il periodo transitorio dell'ADR 2025 termina il:\",
+                    answers: [\"1 gennaio 2025\", \"1 luglio 2025\", \"31 dicembre 2025\", \"1 gennaio 2026\"],
+                    correct: 1,
+                    explanation: \"Il periodo transitorio dell'ADR 2025 termina il 1° luglio 2025.\"
+                },
+                {
+                    question: \"Nel D.Lgs. 81/2008, la valutazione dei rischi deve considerare:\",
+                    answers: [\"Solo rischi per la salute\", \"Solo rischi ambientali\", \"Rischi integrati salute-ambiente\", \"Solo rischi chimici\"],
+                    correct: 2,
+                    explanation: \"La valutazione deve considerare i rischi integrati per salute dei lavoratori e ambiente.\"
+                },
+                {
+                    question: \"La formazione ADR è obbligatoria anche per:\",
+                    answers: [\"Solo rifiuti pericolosi\", \"Quantità limitate\", \"Solo trasporti internazionali\", \"Solo autisti professionali\"],
+                    correct: 1,
+                    explanation: \"L'ADR 2025 ha reso obbligatoria la formazione anche per il trasporto di quantità limitate.\"
+                },
+                {
+                    question: \"I documenti ADR devono riportare:\",
+                    answers: [\"Solo il tipo di rifiuto\", \"Solo la destinazione\", \"La targa del veicolo\", \"Solo il peso\"],
+                    correct: 2,
+                    explanation: \"I documenti ADR devono obbligatoriamente riportare la targa del veicolo trasportatore.\"
+                }
+            ],
+            specialista: [
+                {
+                    question: \"Il Regolamento PPWR prevede la riduzione dei rifiuti di imballaggio del:\",
+                    answers: [\"10% entro 2030\", \"15% entro 2040\", \"20% entro 2035\", \"25% entro 2050\"],
+                    correct: 1,
+                    explanation: \"Il PPWR prevede una riduzione del 15% dei rifiuti di imballaggio pro-capite entro il 2040.\"
+                },
+                {
+                    question: \"La raccolta differenziata obbligatoria dei tessili nell'UE è iniziata:\",
+                    answers: [\"1 gennaio 2022\", \"1 gennaio 2024\", \"1 gennaio 2025\", \"1 gennaio 2026\"],
+                    correct: 2,
+                    explanation: \"La raccolta differenziata obbligatoria dei tessili nell'UE è iniziata il 1° gennaio 2025.\"
+                },
+                {
+                    question: \"Il Green Deal europeo punta alla neutralità climatica entro il:\",
+                    answers: [\"2040\", \"2045\", \"2050\", \"2055\"],
+                    correct: 2,
+                    explanation: \"Il Green Deal europeo mira alla neutralità climatica dell'UE entro il 2050.\"
+                },
+                {
+                    question: \"La responsabilità estesa del produttore (EPR) per i tessili riguarda:\",
+                    answers: [\"Solo la produzione\", \"Produzione e vendita\", \"Intero ciclo di vita\", \"Solo lo smaltimento\"],
+                    correct: 2,
+                    explanation: \"L'EPR per i tessili copre l'intero ciclo di vita del prodotto, dalla produzione al fine vita.\"
+                },
+                {
+                    question: \"Il contenuto minimo di materiale riciclato negli imballaggi PET entro il 2030 deve essere:\",
+                    answers: [\"20%\", \"25%\", \"30%\", \"35%\"],
+                    correct: 2,
+                    explanation: \"Il PPWR prevede un contenuto minimo del 30% di materiale riciclato negli imballaggi PET entro il 2030.\"
+                }
+            ]
+        };
+        
+        let currentLevel = '';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let questions = [];
+        let selectedAnswer = null;
+        
+        function startQuiz(level) {
+            currentLevel = level;
+            currentQuestionIndex = 0;
+            score = 0;
+            questions = quizData[level];
+            selectedAnswer = null;
+            
+            document.getElementById('levelSelector').style.display = 'none';
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            
+            document.getElementById('totalQuestions').textContent = questions.length;
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('score').textContent = score;
+            
+            const answersContainer = document.getElementById('answers');
+            answersContainer.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const li = document.createElement('li');
+                li.className = 'answer';
+                li.textContent = answer;
+                li.onclick = () => selectAnswer(index);
+                answersContainer.appendChild(li);
+            });
+            
+            document.getElementById('explanation').style.display = 'none';
+            document.getElementById('nextBtn').disabled = true;
+            selectedAnswer = null;
+            
+            updateProgress();
+        }
+        
+        function selectAnswer(index) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = index;
+            const question = questions[currentQuestionIndex];
+            const answers = document.querySelectorAll('.answer');
+            
+            answers.forEach((answer, i) => {
+                if (i === question.correct) {
+                    answer.classList.add('correct');
+                } else if (i === selectedAnswer && i !== question.correct) {
+                    answer.classList.add('wrong');
+                }
+            });
+            
+            if (selectedAnswer === question.correct) {
+                score += 10;
+                document.getElementById('score').textContent = score;
+            }
+            
+            document.getElementById('explanation').textContent = question.explanation;
+            document.getElementById('explanation').style.display = 'block';
+            document.getElementById('nextBtn').disabled = false;
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+        
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            const percentage = Math.round((score / (questions.length * 10)) * 100);
+            document.getElementById('finalScore').innerHTML = `
+                <h3>Punteggio: ${score}/${questions.length * 10} (${percentage}%)</h3>
+            `;
+            
+            let badge = '';
+            let feedback = '';
+            
+            if (percentage >= 90) {
+                badge = '<div class=\"badge badge-master\">🏆 Maestro della Gestione Rifiuti</div>';
+                feedback = 'Eccellente! Hai una conoscenza approfondita della normativa sui rifiuti.';
+            } else if (percentage >= 75) {
+                badge = '<div class=\"badge badge-gold\">🥇 Esperto Certificato</div>';
+                feedback = 'Ottimo lavoro! Hai solide competenze nella gestione dei rifiuti.';
+            } else if (percentage >= 60) {
+                badge = '<div class=\"badge badge-silver\">🥈 Competenza Intermedia</div>';
+                feedback = 'Buon risultato! Continua a studiare per migliorare.';
+            } else {
+                badge = '<div class=\"badge badge-bronze\">🥉 Principiante</div>';
+                feedback = 'Hai bisogno di approfondire le tue conoscenze. Riprova!';
+            }
+            
+            document.getElementById('badge').innerHTML = badge;
+            document.getElementById('feedback').textContent = feedback;
+        }
+        
+        function showLevels() {
+            document.getElementById('levelSelector').style.display = 'block';
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+    </script>
+</body>
+</html>`
+}
